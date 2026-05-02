@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobHub — India's #1 Job Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D3B6E;
+    --navy-deep: #082952;
+    --navy-mid: #1A5296;
+    --blue: #2970C5;
+    --blue-light: #4A8FE7;
+    --blue-pale: #D6E8FF;
+    --blue-muted: #7EB3F5;
+    --white: #FFFFFF;
+    --bg: #F4F7FC;
+    --bg-card: #FFFFFF;
+    --text: #0F1C2E;
+    --text-muted: #5A708A;
+    --text-light: #8FA8C4;
+    --border: #DDE7F5;
+    --green-bg: #E3F5EC;
+    --green-text: #1A6B42;
+    --amber-bg: #FEF2DC;
+    --amber-text: #7A4E0D;
+    --purple-bg: #EDE9FF;
+    --purple-text: #4A30B0;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 2px 8px rgba(13,59,110,0.08);
+    --shadow-md: 0 6px 24px rgba(13,59,110,0.12);
+    --shadow-lg: 0 16px 48px rgba(13,59,110,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50%      { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0%   { transform: scale(1); opacity: .4; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  .fade-up { animation: fadeUp .65s cubic-bezier(.22,1,.36,1) both; }
+  .fade-up-1 { animation-delay: .1s; }
+  .fade-up-2 { animation-delay: .22s; }
+  .fade-up-3 { animation-delay: .34s; }
+  .fade-up-4 { animation-delay: .46s; }
+  .fade-up-5 { animation-delay: .58s; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  nav.scrolled {
+    border-bottom-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 20px; height: 20px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: -.3px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    flex: 1;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a.active { color: var(--navy); }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: var(--blue);
+    border-radius: 99px;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-ctas { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 20px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+  }
+  .btn-outline {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: transparent;
+  }
+  .btn-outline:hover { background: var(--navy); color: white; }
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--navy-deep); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,59,110,0.3); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(41,112,197,0.35) 0%, transparent 70%);
+    top: -100px; right: -100px;
+  }
+  .hero-orb-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(74,143,231,0.2) 0%, transparent 70%);
+    bottom: 100px; left: -80px;
+  }
+  .hero-orb-3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(126,179,245,0.15) 0%, transparent 70%);
+    top: 30%; left: 20%;
+  }
+  /* dot grid */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 780px;
+    width: 100%;
+    text-align: center;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 99px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: #4ADE80;
+    border-radius: 50%;
+    position: relative;
+  }
+  .hero-badge-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: #4ADE80;
+    animation: pulse-ring 1.5s ease-out infinite;
+  }
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .hero-headline span {
+    background: linear-gradient(135deg, #7EB3F5, #4A8FE7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--blue-muted);
+    margin-bottom: 40px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* Search bar */
+  .search-bar {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+  }
+  .search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    padding: 8px 16px;
+  }
+  .search-input-wrap svg { width: 18px; height: 18px; color: var(--text-light); flex-shrink: 0; }
+  .search-input-wrap input {
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    width: 100%;
+    background: transparent;
+  }
+  .search-input-wrap input::placeholder { color: var(--text-light); }
+  .search-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+  .search-city {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    min-width: 170px;
+  }
+  .search-city svg { width: 16px; height: 16px; color: var(--blue); flex-shrink: 0; }
+  .search-city span { font-size: 14px; color: var(--text-muted); }
+  .search-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 14px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--navy-deep); transform: scale(1.02); }
+
+  /* Quick chips */
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    font-weight: 400;
+    padding: 7px 14px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .chip:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.35);
+    color: white;
+  }
+
+  /* Stat strip */
+  .stat-strip {
+    width: 100%;
+    background: rgba(8,41,82,0.7);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 64px;
+    padding: 32px 48px;
+  }
+  .stat-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat-item {
+    text-align: center;
+    padding: 0 24px;
+    position: relative;
+  }
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 14px; color: var(--blue-muted); font-weight: 400; }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 80px 48px;
+  }
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ── DUAL PATH ── */
+  .dual-path { background: var(--bg); }
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .path-card {
+    border-radius: var(--radius-xl);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .path-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .path-card-light {
+    background: white;
+    border: 1.5px solid var(--border);
+  }
+  .path-card-light::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--blue), var(--navy));
+    border-radius: 4px 0 0 4px;
+  }
+  .path-card-dark {
+    background: var(--navy);
+    border: 1.5px solid transparent;
+  }
+  .path-card-dark::after {
+    content: '';
+    position: absolute;
+    right: -40px; bottom: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(74,143,231,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .path-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+  .path-icon-light { background: var(--blue-pale); }
+  .path-icon-dark  { background: rgba(255,255,255,0.12); }
+  .path-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .path-title-light { color: var(--text); }
+  .path-title-dark  { color: white; }
+  .path-body { font-size: 15px; margin-bottom: 28px; font-weight: 300; line-height: 1.6; }
+  .path-body-light { color: var(--text-muted); }
+  .path-body-dark  { color: var(--blue-muted); }
+  .btn-light-outline {
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    background: transparent;
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-light-outline:hover { background: var(--navy); color: white; }
+  .btn-white {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: var(--navy);
+    background: white;
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-white:hover { background: rgba(255,255,255,0.9); transform: translateY(-1px); }
+
+  /* ── CATEGORIES ── */
+  .categories { background: white; }
+  .cat-filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .cat-tab {
+    padding: 8px 18px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    background: white;
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cat-tab:hover { border-color: var(--blue); color: var(--blue); }
+  .cat-tab.active { background: var(--navy); color: white; border-color: var(--navy); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .cat-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .25s;
+    text-decoration: none;
+    display: block;
+  }
+  .cat-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .cat-icon { font-size: 26px; margin-bottom: 10px; display: block; }
+  .cat-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+  .cat-count { font-size: 11px; color: var(--text-light); }
+  .cat-viewall {
+    text-align: right;
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .cat-viewall:hover { text-decoration: underline; }
+
+  /* ── TRUST STRIP ── */
+  .trust { background: var(--bg); padding: 48px; }
+  .trust-caption {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  .marquee-wrap {
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 56px;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+    align-items: center;
+  }
+  .trust-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: .55;
+    white-space: nowrap;
+    transition: opacity .2s;
+  }
+  .trust-logo:hover { opacity: 1; }
+
+  /* ── VALUE PROPS ── */
+  .values { background: white; }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .value-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 32px 28px;
+    transition: all .3s;
+  }
+  .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
+  .value-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .vi-green  { background: var(--green-bg); }
+  .vi-amber  { background: var(--amber-bg); }
+  .vi-purple { background: var(--purple-bg); }
+  .value-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .value-body { font-size: 14px; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── APP DOWNLOAD ── */
+  .app-cta {
+    background: var(--navy-deep);
+    position: relative;
+    overflow: hidden;
+    padding: 80px 48px;
+  }
+  .app-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .app-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .app-orb-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(41,112,197,0.3) 0%, transparent 70%);
+    right: -80px; top: -80px;
+  }
+  .app-orb-2 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(74,143,231,0.15) 0%, transparent 70%);
+    left: 30%; bottom: -60px;
+  }
+  .app-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .app-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-muted);
+    margin-bottom: 14px;
+  }
+  .app-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 800;
+    color: white;
+    line-height: 1.15;
+    letter-spacing: -.5px;
+    margin-bottom: 20px;
+  }
+  .app-features {
+    list-style: none;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .app-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+  }
+  .app-features li::before {
+    content: '';
+    width: 18px; height: 18px;
+    background: rgba(74,222,128,0.2);
+    border: 1.5px solid rgba(74,222,128,0.5);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%234ADE80' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  .store-btns { display: flex; gap: 12px; }
+  .store-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-md);
+    padding: 11px 20px;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .store-btn:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+  .store-btn-icon { font-size: 20px; }
+  .store-btn-text { display: flex; flex-direction: column; }
+  .store-btn-top { font-size: 10px; color: rgba(255,255,255,.6); line-height: 1; margin-bottom: 2px; }
+  .store-btn-name { font-size: 14px; color: white; font-weight: 600; font-family: 'Syne',sans-serif; }
+
+  /* Phone mockup */
+  .phone-mockup {
+    width: 240px;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 32px;
+    padding: 16px;
+    animation: float 4s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .phone-screen {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    height: 340px;
+  }
+  .phone-bar {
+    background: var(--navy);
+    padding: 12px 14px 10px;
+  }
+  .phone-bar-title { font-size: 11px; font-weight: 600; color: white; }
+  .phone-bar-sub { font-size: 9px; color: var(--blue-muted); }
+  .phone-job-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .phone-job-card {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+  }
+  .phone-job-title { font-size: 10px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .phone-job-company { font-size: 9px; color: var(--text-muted); margin-bottom: 6px; }
+  .phone-job-footer { display: flex; gap: 4px; align-items: center; justify-content: space-between; }
+  .phone-job-salary { font-size: 9px; color: var(--green-text); font-weight: 600; background: var(--green-bg); padding: 2px 6px; border-radius: 4px; }
+  .phone-job-apply { font-size: 9px; color: white; background: var(--navy); padding: 3px 8px; border-radius: 4px; font-weight: 500; }
+  .app-rating {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .app-rating-item { text-align: center; }
+  .app-rating-num { font-size: 14px; font-weight: 700; color: white; font-family: 'Syne',sans-serif; }
+  .app-rating-label { font-size: 10px; color: var(--blue-muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text);
+    padding: 64px 48px 32px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-logo { margin-bottom: 14px; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .footer-logo-icon {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-logo-text { font-family: 'Syne',sans-serif; font-weight: 700; font-size: 18px; color: white; }
+  .footer-tagline { font-size: 14px; color: rgba(255,255,255,.4); font-weight: 300; line-height: 1.7; margin-bottom: 20px; }
+  .social-row { display: flex; gap: 10px; }
+  .social-btn {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .social-btn:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+  .footer-col-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 18px;
+    letter-spacing: .3px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,.4);
+    text-decoration: none;
+    transition: color .2s;
+    font-weight: 300;
+  }
+  .footer-links a:hover { color: rgba(255,255,255,.85); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,.25); font-weight: 300; }
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,.25);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color .2s;
+  }
+  .footer-bottom-links a:hover { color: rgba(255,255,255,.6); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      </div>
+      <span class="logo-text">JobHub</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Jobs</a></li>
+      <li><a href="#">Companies</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="nav-ctas">
+      <button class="btn btn-outline">Post a Job</button>
+      <button class="btn btn-primary">Find Jobs</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      <span class="hero-badge-dot"></span>
+      India's #1 Job Platform
+    </div>
+
+    <h1 class="hero-headline fade-up fade-up-1">
+      Your next job is<br><span>one tap away</span>
+    </h1>
+
+    <p class="hero-sub fade-up fade-up-2">
+      Discover 50 lakh+ career opportunities across India.<br>Apply in seconds. Let HR come to you.
+    </p>
+
+    <div class="search-bar fade-up fade-up-3">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Job title, skill or company...">
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-city">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 13 8 13s8-7.75 8-13a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Select City</span>
+      </div>
+      <button class="search-btn">Search Jobs</button>
+    </div>
+
+    <div class="hero-chips fade-up fade-up-4">
+      <a href="#" class="chip">Work From Home</a>
+      <a href="#" class="chip">Freshers</a>
+      <a href="#" class="chip">Part Time</a>
+      <a href="#" class="chip">₹20K+</a>
+      <a href="#" class="chip">IT Jobs</a>
+      <a href="#" class="chip">Women Jobs</a>
+    </div>
+  </div>
+
+  <div class="stat-strip fade-up fade-up-5">
+    <div class="stat-strip-inner">
+      <div class="stat-item">
+        <div class="stat-num">50L+</div>
+        <div class="stat-label">Active Jobs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5Cr+</div>
+        <div class="stat-label">Job Seekers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1000+</div>
+        <div class="stat-label">Companies Hiring</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DUAL PATH ─── -->
+<section class="section dual-path">
+  <div class="section-inner">
+    <div class="dual-grid">
+      <div class="path-card path-card-light reveal">
+        <div class="path-icon path-icon-light">🔍</div>
+        <h2 class="path-title path-title-light">Find your dream job</h2>
+        <p class="path-body path-body-light">Browse 50L+ openings across every city and role. Apply instantly with your saved profile. HR contacts you — not the other way around.</p>
+        <button class="btn-light-outline">Browse Jobs →</button>
+      </div>
+      <div class="path-card path-card-dark reveal reveal-delay-2">
+        <div class="path-icon path-icon-dark">🏢</div>
+        <h2 class="path-title path-title-dark">Hire the best talent</h2>
+        <p class="path-body path-body-dark">Post a job and reach 5Cr+ active candidates in minutes. Verified profiles, direct chat, and smart matching — all in one place.</p>
+        <button class="btn-white">Post a Job →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CATEGORIES ─── -->
+<section class="section categories">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Explore</span>
+      <h2 class="section-title">Trending on JobHub</h2>
+      <p class="section-sub">Find the right opportunity from thousands of roles across every industry</p>
+    </div>
+
+    <div class="cat-filter-row reveal">
+      <button class="cat-tab active">All</button>
+      <button class="cat-tab">Sales</button>
+      <button class="cat-tab">Technology</button>
+      <button class="cat-tab">Logistics</button>
+      <button class="cat-tab">Finance</button>
+      <button class="cat-tab">Hospitality</button>
+    </div>
+
+    <div class="cat-grid">
+      <a href="#" class="cat-card reveal">
+        <span class="cat-icon">📞</span>
+        <div class="cat-name">Telecalling / BPO</div>
+        <div class="cat-count">4,661 openings</div>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-1">
+        <span class="cat-icon">📊</span>
+        <div class="cat-name">Accounts & Finance</div>
+        <div class="cat-count">4,410 openings</div>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-2">
+        <span class="cat-icon">💼</span>
+        <div class="cat-name">Sales & BD</div>
+        <div class="cat-count">3,954 openings</div>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-3">
+        <span class="cat-icon">🚚</span>
+        <div class="cat-name">Delivery & Logistics</div>
+        <div class="cat-count">3,746 openings</div>
+      </a>
+      <a href="#" class="cat-card reveal">
+        <span class="cat-icon">💻</span>
+        <div class="cat-name">Software Dev</div>
+        <div class="cat-count">2,262 openings</div>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-1">
+        <span class="cat-icon">📣</span>
+        <div class="cat-name">Marketing</div>
+        <div class="cat-count">1,054 openings</div>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-2">
+        <span class="cat-icon">🗂️</span>
+        <div class="cat-name">Back Office</div>
+        <div class="cat-count">956 openings</div>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-3">
+        <span class="cat-icon">👥</span>
+        <div class="cat-name">Human Resource</div>
+        <div class="cat-count">722 openings</div>
+      </a>
+    </div>
+
+    <a href="#" class="cat-viewall reveal">View all categories →</a>
+  </div>
+</section>
+
+<!-- ─── TRUST STRIP ─── -->
+<div class="trust">
+  <div class="trust-caption reveal">Trusted by 1000+ enterprises and 7 lakh+ MSMEs across India</div>
+  <div class="marquee-wrap reveal">
+    <div class="marquee-track">
+      <span class="trust-logo">Swiggy</span>
+      <span class="trust-logo">Zomato</span>
+      <span class="trust-logo">Zepto</span>
+      <span class="trust-logo">TCS</span>
+      <span class="trust-logo">Infosys</span>
+      <span class="trust-logo">Amazon</span>
+      <span class="trust-logo">Flipkart</span>
+      <span class="trust-logo">HDFC Bank</span>
+      <span class="trust-logo">Reliance</span>
+      <span class="trust-logo">Wipro</span>
+      <!-- duplicate for seamless loop -->
+      <span class="trust-logo">Swiggy</span>
+      <span class="trust-logo">Zomato</span>
+      <span class="trust-logo">Zepto</span>
+      <span class="trust-logo">TCS</span>
+      <span class="trust-logo">Infosys</span>
+      <span class="trust-logo">Amazon</span>
+      <span class="trust-logo">Flipkart</span>
+      <span class="trust-logo">HDFC Bank</span>
+      <span class="trust-logo">Reliance</span>
+      <span class="trust-logo">Wipro</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── VALUE PROPS ─── -->
+<section class="section values">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Why JobHub</span>
+      <h2 class="section-title">Built for every Indian job seeker</h2>
+      <p class="section-sub">Fast, simple, and designed to get you hired — not just applied</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-icon-wrap vi-green">⚡</div>
+        <h3 class="value-title">Apply in 1 tap</h3>
+        <p class="value-body">No lengthy forms. No uploads. Apply instantly using your saved JobHub profile and get noticed faster.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-icon-wrap vi-amber">📲</div>
+        <h3 class="value-title">HR contacts you</h3>
+        <p class="value-body">Stop chasing. On JobHub, verified recruiters come directly to you via call or WhatsApp.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-icon-wrap vi-purple">🔔</div>
+        <h3 class="value-title">Real-time alerts</h3>
+        <p class="value-body">Get notified the moment a matching job is posted. Never miss an opportunity again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── APP DOWNLOAD ─── -->
+<section class="app-cta">
+  <div class="app-orb app-orb-1"></div>
+  <div class="app-orb app-orb-2"></div>
+  <div class="app-inner">
+    <div class="reveal">
+      <p class="app-eyebrow">Download the App</p>
+      <h2 class="app-headline">Apply on the go.<br>Get hired faster.</h2>
+      <ul class="app-features">
+        <li>Unlimited job applications, completely free</li>
+        <li>HRs contact you directly on WhatsApp</li>
+        <li>Track applications in real time</li>
+        <li>New job alerts the moment they're posted</li>
+      </ul>
+      <div class="store-btns">
+        <a href="#" class="store-btn">
+          <span class="store-btn-icon">🍎</span>
+          <div class="store-btn-text">
+            <span class="store-btn-top">Download on the</span>
+            <span class="store-btn-name">App Store</span>
+          </div>
+        </a>
+        <a href="#" class="store-btn">
+          <span class="store-btn-icon">▶</span>
+          <div class="store-btn-text">
+            <span class="store-btn-top">Get it on</span>
+            <span class="store-btn-name">Google Play</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2" style="text-align:center">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-bar">
+            <div class="phone-bar-title">Jobs near you</div>
+            <div class="phone-bar-sub">Mumbai · 3,746 openings</div>
+          </div>
+          <div class="phone-job-list">
+            <div class="phone-job-card">
+              <div class="phone-job-title">Sales Executive</div>
+              <div class="phone-job-company">Swiggy · Mumbai</div>
+              <div class="phone-job-footer">
+                <span class="phone-job-salary">₹22K/mo</span>
+                <span class="phone-job-apply">Apply Now</span>
+              </div>
+            </div>
+            <div class="phone-job-card">
+              <div class="phone-job-title">Delivery Partner</div>
+              <div class="phone-job-company">Zepto · Andheri</div>
+              <div class="phone-job-footer">
+                <span class="phone-job-salary">₹18K/mo</span>
+                <span class="phone-job-apply">Apply Now</span>
+              </div>
+            </div>
+            <div class="phone-job-card">
+              <div class="phone-job-title">Customer Support</div>
+              <div class="phone-job-company">Flipkart · Remote</div>
+              <div class="phone-job-footer">
+                <span class="phone-job-salary">₹28K/mo</span>
+                <span class="phone-job-apply">Apply Now</span>
+              </div>
+            </div>
+            <div class="phone-job-card">
+              <div class="phone-job-title">BPO Executive</div>
+              <div class="phone-job-company">TCS · Powai</div>
+              <div class="phone-job-footer">
+                <span class="phone-job-salary">₹20K/mo</span>
+                <span class="phone-job-apply">Apply Now</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-rating">
+        <div class="app-rating-item">
+          <div class="app-rating-num">⭐ 4.7</div>
+          <div class="app-rating-label">Rating</div>
+        </div>
+        <div class="app-rating-item">
+          <div class="app-rating-num">7L+</div>
+          <div class="app-rating-label">Reviews</div>
+        </div>
+        <div class="app-rating-item">
+          <div class="app-rating-num">5Cr+</div>
+          <div class="app-rating-label">Downloads</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <span class="footer-logo-text">JobHub</span>
+        </a>
+        <p class="footer-tagline">India's most trusted job platform for every kind of career opportunity — blue collar to white collar.</p>
+        <div class="social-row">
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">▶</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Jobs</p>
+        <ul class="footer-links">
+          <li><a href="#">Work From Home</a></li>
+          <li><a href="#">Part Time Jobs</a></li>
+          <li><a href="#">Freshers Jobs</a></li>
+          <li><a href="#">Women Jobs</a></li>
+          <li><a href="#">Night Shift</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Company</p>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Legal</p>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 JobHub. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky navbar
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Category filter tabs
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
